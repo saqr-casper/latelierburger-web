@@ -1,0 +1,83 @@
+{
+ "crown": {
+  "repeat": [
+   3,
+   1
+  ],
+  "channel": 0,
+  "wrapT": "clamp"
+ },
+ "heel": {
+  "repeat": [
+   3,
+   1
+  ],
+  "channel": 0,
+  "wrapT": "clamp"
+ },
+ "top": {
+  "repeat": [
+   1.4,
+   1.4
+  ],
+  "channel": 1,
+  "wrapT": "repeat"
+ },
+ "crumb": {
+  "repeat": [
+   2.2,
+   2.2
+  ],
+  "channel": 1,
+  "wrapT": "repeat"
+ },
+ "meat": {
+  "repeat": [
+   4,
+   1
+  ],
+  "channel": 0,
+  "wrapT": "clamp"
+ },
+ "meatTop": {
+  "repeat": [
+   1.6,
+   1.6
+  ],
+  "channel": 1,
+  "wrapT": "repeat",
+  "from": "meat"
+ },
+ "brie": {
+  "repeat": [
+   1,
+   1
+  ],
+  "channel": 0,
+  "wrapT": "repeat"
+ },
+ "pesto": {
+  "repeat": [
+   1.5,
+   1.5
+  ],
+  "channel": 0,
+  "wrapT": "repeat"
+ },
+ "rocket": {
+  "repeat": [
+   1,
+   1
+  ],
+  "channel": 0,
+  "wrapT": "clamp"
+ },
+ "bacon": {
+  "repeat": [
+   1,
+   1
+  ],
+  "channel": 0,
+  "wrapT": "clamp"
+ }
+}

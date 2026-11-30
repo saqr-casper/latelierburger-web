@@ -1,0 +1,256 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Composer from '../components/Composer.astro';
+import Ateliers from '../components/Ateliers.astro';
+import { CREATIONS_INTRO, FACTS, FRANCHISE, SITE, STORY, TESTIMONIALS } from '../data/site';
+import { CREATIONS, catLabel, picks } from '../data/creations';
+import menu from '../data/menu.json';
+
+const atelier = menu.find((c) => c.id === 'burgers')!.items.find((i) => i.name === 'L’Atelier')!;
+const tickets = picks();
+// The fiche de montage, top to bottom, as it hangs beside the exploded burger.
+const FICHE = [
+  { key: 'crown', name: 'Pain multi-céréales', note: 'Fait maison, recette typiquement française' },
+  { key: 'pesto', name: 'Crème pesto', note: '' },
+  { key: 'garnish', name: 'Tomate, cornichons', note: '' },
+  { key: 'plancha', name: 'Champignons et oignons', note: 'À la plancha' },
+  { key: 'bacon', name: 'Bacon de bœuf', note: '' },
+  { key: 'brie', name: 'Fromage de brie', note: '' },
+  { key: 'patty', name: 'Steak de bœuf', note: 'Haché et assaisonné' },
+  { key: 'rocket', name: 'Roquette', note: '' },
+];
+---
+
+<Base>
+  <!-- The pinned 3D stage: sketch → built → exploded drawing → reassembled → outro. -->
+  <section class="stage" data-stage aria-label="Le burger L’Atelier, en 3D">
+    <div class="stage__pin" data-pin>
+      <div class="plan-grid" aria-hidden="true"></div>
+      <canvas class="stage__canvas" data-canvas aria-hidden="true"></canvas>
+      <img class="stage__fallback" src="/img/dishes/le-savoyard.webp" alt="Le Savoyard, un burger de L’Atelier Burger" />
+      <svg class="stage__lines" data-lines aria-hidden="true"></svg>
+      <span class="dim-label" data-dim="w" aria-hidden="true">Le burger L’Atelier · {atelier.price}</span>
+      <span class="dim-label" data-dim="h" aria-hidden="true">9 ingrédients</span>
+
+      <div class="beat beat--hero" data-beat="-1,0.16">
+        <div class="container hero">
+          <p class="eyebrow hero__eyebrow">L’Atelier Burger · Rabat · Témara · Casablanca · Kénitra</p>
+          <h1 class="display hero__title">
+            <span>Burger de</span>
+            <span><em class="chalk">caractère</em>.</span>
+          </h1>
+          <p class="lead hero__lead">
+            Des burgers gourmets à base de produits sains et de qualité, cuisinés à la commande, sur place, à emporter ou en livraison.
+          </p>
+          <div class="btn-row hero__cta">
+            <a class="btn btn--primary" href="/menu/" data-magnetic>Je découvre le menu <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href="#ateliers">Nos ateliers</a>
+          </div>
+          <dl class="cartouche" aria-label="Cartouche">
+            <div><dt>Pièce</dt><dd>Le burger L’Atelier</dd></div>
+            <div><dt>Prix</dt><dd>{atelier.price}</dd></div>
+            <div><dt>Maison</dt><dd>Depuis {SITE.since}</dd></div>
+            <div><dt>Ouvert</dt><dd>{SITE.hours}</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="beat beat--title" data-beat="0.22,0.8">
+        <p class="eyebrow">Plan n° 01 · Vue éclatée</p>
+        <h2 class="h2">Le burger <em class="chalk">L’Atelier</em>, pièce par pièce</h2>
+      </div>
+
+      <ol class="fiche" data-rail aria-label="Fiche de montage du burger L’Atelier">
+        {
+          FICHE.map((f, i) => (
+            <li class="fiche__row" data-callout={f.key} data-at={(0.4 + i * 0.035).toFixed(3)} data-n={`0${i + 1}`}>
+              <span class="fiche__n">0{i + 1}</span>
+              <span class="fiche__name">{f.name}</span>
+              {f.note && <span class="fiche__note">{f.note}</span>}
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="beat beat--caption" data-beat="0.79,0.9">
+        <p class="eyebrow" style="justify-content:center">Montage</p>
+        <p class="h3">Cuisiné sur demande, <em class="chalk">à la commande</em></p>
+      </div>
+
+      <div class="beat beat--outro" data-beat="0.9,2">
+        <div class="container">
+          <div class="outro">
+            <p class="eyebrow">Le burger L’Atelier · {atelier.price}</p>
+            <h2 class="h1">Pain multi-céréales, brie, bacon de bœuf, <em class="chalk">roquette</em>.</h2>
+            <p class="lead">{atelier.desc}.</p>
+            <div class="btn-row" style="margin-top:32px">
+              <a class="btn btn--primary" href="/menu/#burgers" data-magnetic>Les 25 burgers <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href="/menu/">Toute la carte</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage__hint" data-hint data-beat="-1,0.14" aria-hidden="true">
+        <span class="stage__hint-pill">
+          <span class="hint-fine">Glissez pour tourner · Cliquez une pièce</span>
+          <span class="hint-touch">Glissez pour tourner · Touchez une pièce</span>
+        </span>
+      </div>
+      <div class="scroll-cue" data-beat="-1,0.08" aria-hidden="true"><span>Défiler</span><i></i></div>
+      <div class="stage__progress" data-progress></div>
+    </div>
+  </section>
+
+  <!-- 01 · Notre histoire -->
+  <section class="section story" id="histoire" data-capture="intro">
+    <div class="container">
+      <div class="story__grid">
+        <div class="story__stamp" data-reveal>
+          <img class="logo-on-dark" src="/img/brand/logo-chalk.png" alt="" width="480" height="480" loading="lazy" />
+          <img class="logo-on-light" src="/img/brand/logo-ink.png" alt="" width="480" height="480" loading="lazy" />
+          <span>Maison de qualité · depuis {SITE.since}</span>
+        </div>
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">01</span> Notre histoire</p>
+          <h2 class="h2" data-split>La révolution du burger <em class="chalk">gourmet</em></h2>
+          {STORY.map((p) => <p class="story__text" data-reveal style="--d:.15s">{p}</p>)}
+        </div>
+      </div>
+      <dl class="facts">
+        {
+          FACTS.map((f, i) => (
+            <div class="fact" data-reveal style={`--d:${i * 0.08}s`}>
+              <dt class="fact__value">{f.value}</dt>
+              <dd class="fact__label">{f.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- 02 · Nos créations: a horizontal run of plates, driven by the vertical scroll -->
+  <section class="creations" data-hscroll aria-labelledby="creations-title">
+    <div class="creations__pin">
+      <div class="container creations__head">
+        <div>
+          <p class="eyebrow"><span class="num">02</span> Nos créations</p>
+          <h2 class="h2" id="creations-title">Des créations saines et <em class="chalk">délicieuses</em></h2>
+        </div>
+        <div class="creations__intro">
+          {CREATIONS_INTRO.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+      <div class="creations__track" data-htrack>
+        {
+          CREATIONS.map((c, i) => (
+            <a class="planche" href={`/portfolio/${c.path}/`}>
+              <span class="planche__corner" aria-hidden="true" />
+              <figure class="planche__media">
+                <img src={`/img/dishes/${c.img}-sm.webp`} alt={c.name} width="640" height="427" loading="lazy" />
+              </figure>
+              <div class="planche__meta">
+                <span>Pl. {String(i + 1).padStart(2, '0')}</span>
+                <span>{catLabel(c.cat)}</span>
+              </div>
+              <h3>{c.name}</h3>
+              {c.item && <span class="planche__price">{c.item.price}</span>}
+            </a>
+          ))
+        }
+        <a class="planche planche--more" href="/menu/">
+          <span>Toute la carte</span>
+          <strong>11 rubriques, du starter au dessert</strong>
+          <Icon name="arrow" />
+        </a>
+      </div>
+      <div class="creations__rail container" aria-hidden="true"><i data-hbar></i></div>
+    </div>
+  </section>
+
+  <!-- 03 · Notre menu, as order tickets on the pass -->
+  <section class="section" id="menu" data-capture="products">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" data-reveal><span class="num">03</span> Notre menu</p>
+          <h2 class="h2" data-split>Les bons du <em class="chalk">passe</em></h2>
+        </div>
+        <p data-reveal>Une sélection de la carte. Ajoutez vos plats au bon de commande depuis le menu complet, puis envoyez-le sur WhatsApp.</p>
+      </div>
+      <div class="tickets">
+        {
+          tickets.map((t, i) => (
+            <article class="ticket" data-reveal style={`--d:${(i % 4) * 0.06}s`}>
+              <header>
+                <span>N° {String(i + 1).padStart(3, '0')}</span>
+                <span>{t.cat}</span>
+              </header>
+              <h3>{t.name.replace(/\s*\(.*\)/, '')}</h3>
+              {t.desc && <p>{t.desc}</p>}
+              <footer>
+                <span>Prix</span>
+                <strong>{t.price}</strong>
+              </footer>
+            </article>
+          ))
+        }
+      </div>
+      <div class="btn-row center" style="margin-top:48px" data-reveal>
+        <a class="btn btn--primary" href="/menu/" data-magnetic>Voir toute la carte <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Composez votre salade -->
+  <Composer />
+
+  <!-- 05 · Franchise: the one full flood of mustard -->
+  <section class="flood" id="franchise" data-capture="more">
+    <div class="container flood__grid">
+      <div>
+        <p class="eyebrow" data-reveal><span class="num">04</span> Devenir franchisé</p>
+        <h2 class="display flood__title" data-split>Ouvrez votre <span class="outline">Atelier</span></h2>
+      </div>
+      <div class="flood__text">
+        <p data-reveal>{FRANCHISE.lead}</p>
+        <p data-reveal style="--d:.1s">{FRANCHISE.support}</p>
+        <div class="btn-row" data-reveal style="--d:.2s">
+          <a class="btn btn--ink" href="/la-franchise/" data-magnetic>Je suis intéressé <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · Ce que nos clients disent de nous -->
+  <section class="section voices">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="num">05</span> Ce que nos clients disent de nous</p>
+      <div class="voices__grid">
+        {
+          TESTIMONIALS.map((t, i) => (
+            <figure class={`voice ${i === 0 ? 'voice--big' : ''}`} data-reveal style={`--d:${i * 0.12}s`}>
+              <blockquote>{t.quote}</blockquote>
+              <figcaption>
+                <strong>{t.name}</strong>
+                <span>{t.role}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <Ateliers num="06" />
+
+  <script>
+    import { mountBurgerStage } from '../scripts/burger-scene';
+    import { mountHScroll } from '../scripts/hscroll';
+    const stage = document.querySelector<HTMLElement>('[data-stage]');
+    if (stage) mountBurgerStage(stage);
+    document.querySelectorAll<HTMLElement>('[data-hscroll]').forEach(mountHScroll);
+  </script>
+</Base>

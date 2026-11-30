@@ -1,0 +1,37 @@
+---
+interface Props {
+  eyebrow: string;
+  plate?: string;
+  crumbs?: { label: string; href?: string }[];
+}
+const { eyebrow, plate, crumbs = [] } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="plan-grid" aria-hidden="true"></div>
+  <div class="page-hero__stamp" aria-hidden="true">
+    <img class="logo-on-dark" src="/img/brand/logo-chalk.png" alt="" width="480" height="480" />
+    <img class="logo-on-light" src="/img/brand/logo-ink.png" alt="" width="480" height="480" />
+  </div>
+  <div class="container">
+    {
+      crumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Fil d’Ariane" data-reveal>
+          <a href="/">Accueil</a>
+          {crumbs.map((c) => (
+            <>
+              <span aria-hidden="true">/</span>
+              {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+            </>
+          ))}
+        </nav>
+      )
+    }
+    <div class="page-hero__head">
+      <p class="eyebrow" data-reveal>{eyebrow}</p>
+      {plate && <span class="plate" data-reveal>{plate}</span>}
+    </div>
+    <h1 class="h1" data-split><slot name="title" /></h1>
+    <slot />
+  </div>
+</section>

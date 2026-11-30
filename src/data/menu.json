@@ -1,0 +1,544 @@
+[
+ {
+  "id": "starters",
+  "name": "Starters",
+  "original": "Starters",
+  "notes": [],
+  "items": [
+   {
+    "name": "Onion rings",
+    "desc": "",
+    "price": "25 DH"
+   },
+   {
+    "name": "Cheesy stick",
+    "desc": "",
+    "price": "39 DH"
+   },
+   {
+    "name": "Crispy Chicken Dips",
+    "desc": "",
+    "price": "54 DH"
+   },
+   {
+    "name": "Chicken fingers",
+    "desc": "",
+    "price": "44 DH"
+   },
+   {
+    "name": "Wings sauce spicy ou barbecue",
+    "desc": "",
+    "price": "39 DH"
+   },
+   {
+    "name": "Cheesy balls",
+    "desc": "",
+    "price": "29 DH"
+   }
+  ]
+ },
+ {
+  "id": "tartines",
+  "name": "Tartines",
+  "original": "Les tartines",
+  "notes": [],
+  "items": [
+   {
+    "name": "Fermière",
+    "desc": "2 tartines de pain de campagne, poulet mariné, champignons, oignons caramélisés, tomates séchées parmesan, moutarde au miel, roquette",
+    "price": "49 DH"
+   },
+   {
+    "name": "Nordique",
+    "desc": "2 tartines de pain de campagne, saumon fumé, crème d’aneth, roquette, avocat",
+    "price": "64 DH"
+   },
+   {
+    "name": "Napolitaine",
+    "desc": "Tartine de seigle avec mozzarella et légumes à l’italienne roquette sauce pesto",
+    "price": "54 DH"
+   },
+   {
+    "name": "Méditéranéenne",
+    "desc": "2 tartines de pain de seigle, ricotta légumes grillés, crème pesto, parmesan",
+    "price": "39 DH"
+   },
+   {
+    "name": "La Campagnarde",
+    "desc": "Bacon grillé, courgettes marinées, figues, chèvre chaud, crème pesto, roquette",
+    "price": "54 DH"
+   }
+  ]
+ },
+ {
+  "id": "salad-bar",
+  "name": "Salad bar",
+  "original": "Suggestions Salad Bar",
+  "notes": [],
+  "items": [
+   {
+    "name": "Salade Atelier",
+    "desc": "Salade romaine, poulet mariné, crouton de pain, sauce césar parmesan, tomate cerise, bacon",
+    "price": "59 DH"
+   },
+   {
+    "name": "Salade César (Poulet / Gambas)",
+    "desc": "Salade romaine, poulet pané ou crevettes, croûton de pain, tomates cerises, parmesan",
+    "price": "54 / 59 DH"
+   },
+   {
+    "name": "Salade chèvre chaud",
+    "desc": "Salade Lola rosa et iceberg, tomate cerise, noix, raisins secs, chèvre chaud au miel.",
+    "price": "59 DH"
+   },
+   {
+    "name": "Salade Niçoise",
+    "desc": "Mix salade, thon, œuf dur, haricots verts, anchois, pomme de terre, oignon rouge, tomates cerises, olives noires, mayonnaise maison",
+    "price": "69 DH"
+   },
+   {
+    "name": "Salade de la Mer",
+    "desc": "Saumon gravelax, gambas, calamar poulpe, roquette, laitue, tomates cerises",
+    "price": "69 DH"
+   },
+   {
+    "name": "Salade la Cancùn",
+    "desc": "Avocat, poulet grillé, courgette grillé tomates sechées, raisins secs, sauce au miel",
+    "price": "59 DH"
+   },
+   {
+    "name": "Salade Fraîcheur",
+    "desc": "Iceberg, haricot vert, cœur d’artichaut mariné courgette, œuf poché, parmesan, vinaigrette cirtonée",
+    "price": "49 DH"
+   }
+  ]
+ },
+ {
+  "id": "composez-votre-salade",
+  "name": "Composez votre salade",
+  "original": "Composez votre salade",
+  "notes": [
+   "69 dh Base + 5 ingrédients au choix",
+   "SAUCES:",
+   "Pesto, césar, moutarde et miel, balsamique, vinaigrette citronée, pamplemousse, gingembre argan"
+  ],
+  "items": [
+   {
+    "name": "La base",
+    "desc": "Iceberg, laitue, romaine, pâtes, ebly Mix salade, roquette Quinoa",
+    "price": "15 DH"
+   },
+   {
+    "name": "Fromage",
+    "desc": "Edam, emmental, mozzarella, parmesan, feta",
+    "price": "15 DH"
+   },
+   {
+    "name": "Oeufs",
+    "desc": "",
+    "price": "5 DH"
+   },
+   {
+    "name": "Thon",
+    "desc": "",
+    "price": "10 DH"
+   },
+   {
+    "name": "Poulet Grillé",
+    "desc": "",
+    "price": "20 DH"
+   },
+   {
+    "name": "Gambas, Saumon",
+    "desc": "",
+    "price": "25 DH"
+   },
+   {
+    "name": "Légumes",
+    "desc": "Oignon, pomme de terre, tomate cerise, haricot vert concombre, carotte, betterave, choux, lentilles",
+    "price": "5 DH"
+   },
+   {
+    "name": "Légumes",
+    "desc": "Tomate confite, coeur de palmier, champignons frais maïs, avocat, artichaut, brocoli, courgette, aubergine",
+    "price": "10 DH"
+   },
+   {
+    "name": "Petits Plus",
+    "desc": "Croûtons, raisin sec, olive, cornichon, noix",
+    "price": "10 DH"
+   }
+  ]
+ },
+ {
+  "id": "pasta-risotto",
+  "name": "Pasta & risotto",
+  "original": "Pasta & Risotto",
+  "notes": [],
+  "items": [
+   {
+    "name": "Pasta Fruits de mer",
+    "desc": "Tagliatelle, calamars, moules, gambas, tomates, champignons sauce blanche",
+    "price": "59 DH"
+   },
+   {
+    "name": "Pasta crevettes cajun",
+    "desc": "Tagliatelles sauce spicy, crevettes, bacon grillé",
+    "price": "69 DH"
+   },
+   {
+    "name": "Pasta Poulet",
+    "desc": "Penné, poulet, champignons de paris, oignons, sauce blanche à l’ancienne",
+    "price": "54 DH"
+   },
+   {
+    "name": "Pasta Spicy Chicken",
+    "desc": "Tagliatelles, crème rose spicy, poulet pané",
+    "price": "69 DH"
+   },
+   {
+    "name": "Spaghetti à la sauce Bolognaise",
+    "desc": "",
+    "price": "49 DH"
+   },
+   {
+    "name": "Le Gambas artichauts",
+    "desc": "Risotto, crevettes, fumet de gambas, parmesan, roquette, huile d’olive",
+    "price": "69 DH"
+   },
+   {
+    "name": "Le Poulet Champignons",
+    "desc": "Risotto, poulet, champignons de paris, oignons, sauce blanche",
+    "price": "59 DH"
+   }
+  ]
+ },
+ {
+  "id": "menu-enfants",
+  "name": "Menu enfants",
+  "original": "Menu enfants",
+  "notes": [],
+  "items": [
+   {
+    "name": "Mini Chicken Burger Nuggets, Frites",
+    "desc": "",
+    "price": "49 DH"
+   },
+   {
+    "name": "Mini Cheeseburger Frites + boisson",
+    "desc": "",
+    "price": "49 DH"
+   }
+  ]
+ },
+ {
+  "id": "burgers",
+  "name": "Burgers",
+  "original": "Burgers",
+  "notes": [],
+  "items": [
+   {
+    "name": "Classique",
+    "desc": "Pain sésame, steak de bœuf haché et assaisonné, sauce, moutarde au miel, tomate et oignons à la plancha, cheddar, iceberg",
+    "price": "64 DH"
+   },
+   {
+    "name": "New-Yorkais",
+    "desc": "Pain sésame, steak de bœuf haché et assaisonné, sauce barbecue, tomate, iceberg, chutney de pommes, cheddar",
+    "price": "69 DH"
+   },
+   {
+    "name": "Frenchy",
+    "desc": "Pain multi céréales, steak de bœuf haché et assaisonné, mayonnaise maison, camembert pané, tomate fraîche, oignons crispy, iceberg",
+    "price": "69 DH"
+   },
+   {
+    "name": "BBQ",
+    "desc": "Pain sésame, steak de boeuf haché et assaisonné, tomate, oignons crus, sauce barbecue spicy, iceberg",
+    "price": "69 DH"
+   },
+   {
+    "name": "L’Atelier",
+    "desc": "Pain multi céréales, steak de bœuf haché et assaisonné, champignons et oignons à la plancha, crème pesto, tomate, cornichons, fromage de brie, bacon de bœuf, roquette",
+    "price": "69 DH"
+   },
+   {
+    "name": "Le Rustique",
+    "desc": "Bun, steak de bœuf haché et assaisonné, tome de montagne, emmental, tomate confite, sauce crèmeuse aux champignons, roquette",
+    "price": "79 DH"
+   },
+   {
+    "name": "Le Smash",
+    "desc": "Bun, steak de boeuf, cornichons, oignons, Bacon grillé, Iceberg, double cheddar, Onion rings, sauce BBQ",
+    "price": "69 DH"
+   },
+   {
+    "name": "Italiano",
+    "desc": "Pain sésame, steak de bœuf haché et assaisonné, sauce tomate, crème pesto, légumes marinés, champignons, roquette, emmental",
+    "price": "69 DH"
+   },
+   {
+    "name": "César",
+    "desc": "Pain sésame, poulet pané, sauce césar, tomate, parmesan, iceberg",
+    "price": "69 DH"
+   },
+   {
+    "name": "Le Burger à Cheval",
+    "desc": "Pain sésame, steak haché et assaisonné, oeuf à cheval, tomate, oignons fondus, champignons, bacon, cheddar, sauce barbecue maison, iceberg",
+    "price": "74 DH"
+   },
+   {
+    "name": "Texan",
+    "desc": "Pain sésame, steak de boeuf haché et assaisonné, tomate oignons caramélisés, bacon grillé, champignons poêlés,emmental cheddar, sauce mayonnaise, iceberg",
+    "price": "79 DH"
+   },
+   {
+    "name": "Avocado Chicken",
+    "desc": "Bun, avocat, oignons rouge, iceberg, steak de bœuf haché double cheddar, sauce mayo spicy",
+    "price": "74 DH"
+   },
+   {
+    "name": "Cheesy Burger",
+    "desc": "Bun, steak de bœuf haché et assaisonné, double emmental, double cheddar, oignon rouge, iceberg, sauce cheesy",
+    "price": "79 DH"
+   },
+   {
+    "name": "Suprême Chicken",
+    "desc": "Pain sésame, poulet crispy, sauce tartare, tomate, oignons crus, cornichons, sauce cheesy, iceberg",
+    "price": "69 DH"
+   },
+   {
+    "name": "Mushroom",
+    "desc": "Pain farine, steak de boeuf assaisonné et haché, champignons à la crème, oignons caramélisés, emmental, roquette, iceberg",
+    "price": "69 DH"
+   },
+   {
+    "name": "Savoyard",
+    "desc": "Pain farine, steak de boeuf haché et assaisonné, oignons poêlés, champignons, galette de pomme de terre, fromage à raclette, emmental, roquette, cornichons",
+    "price": "79 DH"
+   },
+   {
+    "name": "Le Fish Burger",
+    "desc": "Bun sésame, daurade panée, choux rouge, sauce tartare, cheddar, roquette",
+    "price": "69 DH"
+   },
+   {
+    "name": "Le Marocain",
+    "desc": "Steak de bœuf haché mchermel, fromage emmental, concassé de tomate et d’oignons, tektouka",
+    "price": "64 DH"
+   },
+   {
+    "name": "Big Atelier",
+    "desc": "Pain sésame, double steak haché et assaisonné, onion ring fondue d’oignons, galette de pomme terre, cornichons, champignons, bacon, cheddar, emmental, sauce barbecue maison, salade Lola rosa",
+    "price": "104 DH"
+   },
+   {
+    "name": "Mexicain",
+    "desc": "Pain farine, steak de boeuf haché et assaisonné, salsa mexicaine, cheddar, oignons crispy, cornichons, guacamole, doritos, iceberg",
+    "price": "74 DH"
+   },
+   {
+    "name": "Le VEGGIE",
+    "desc": "Pain sésame, légumes, parmesan, brie, sauce pesto, galette de pomme de terre, roquette",
+    "price": "54 DH"
+   },
+   {
+    "name": "Le Chèvre",
+    "desc": "Pain multi céréale, steak de bœuf assaisonné, emmental compote de figue, courgettes marinées, concassé de tomates, fromage de chèvre, sauce balsamique, roquette",
+    "price": "89 DH"
+   },
+   {
+    "name": "Hungry smash burger",
+    "desc": "Bun, double steak de bœuf smashé, bacon grillé, cheddar, oignons caramélisés, champignons, sauce mayo barbecue",
+    "price": "89 DH"
+   },
+   {
+    "name": "Tulum double smash",
+    "desc": "Bun, double steak de bœuf smashé, cheddar, jalapénos sauce mayo barbecue",
+    "price": "89 DH"
+   },
+   {
+    "name": "Candy Smash",
+    "desc": "Bun, steak de bœuf haché, oignons caramélisés, oignons crispy, cheddar, mayo japonaise, iceberg",
+    "price": "79 DH"
+   }
+  ]
+ },
+ {
+  "id": "hot-dogs",
+  "name": "Hot dogs",
+  "original": "Hot Dog",
+  "notes": [],
+  "items": [
+   {
+    "name": "Le Basic",
+    "desc": "Saucisse hot dog, ketchup, moutarde",
+    "price": "34 DH"
+   },
+   {
+    "name": "Le Classique",
+    "desc": "Saucisse hot dog, choux blanc, cornichon, sauce moutarde à l’ancienne",
+    "price": "39 DH"
+   },
+   {
+    "name": "Hot dog cheesy",
+    "desc": "Saucisse hot dog, choux blanc, cornichon, sauce moutarde à l’ancienne",
+    "price": "42 DH"
+   },
+   {
+    "name": "Le Chili",
+    "desc": "Saucisse hot dog, piment vert, sauce chili, con carne",
+    "price": "39 DH"
+   },
+   {
+    "name": "Le Mexicain",
+    "desc": "Saucisse hot dog, salsa mexicaine, guacamole, doritos",
+    "price": "42 DH"
+   },
+   {
+    "name": "Hot dog crispy",
+    "desc": "Saucisse hot dog, cheddar fondu, oignons crispy, bacon grillé, sauce bbq",
+    "price": "59 DH"
+   }
+  ]
+ },
+ {
+  "id": "accompagnements",
+  "name": "Accompagnements",
+  "original": "Les Accompagnements",
+  "notes": [],
+  "items": [
+   {
+    "name": "Frites maison",
+    "desc": "",
+    "price": "15 DH"
+   },
+   {
+    "name": "Potatoes",
+    "desc": "",
+    "price": "20 DH"
+   },
+   {
+    "name": "Frites maison à la sauce poutine",
+    "desc": "",
+    "price": "24 DH"
+   },
+   {
+    "name": "Frites maison au Chili Con Carne",
+    "desc": "",
+    "price": "29 DH"
+   },
+   {
+    "name": "Frites Cheddar Bacon",
+    "desc": "",
+    "price": "39 DH"
+   },
+   {
+    "name": "Frites Cheesy",
+    "desc": "",
+    "price": "29 DH"
+   },
+   {
+    "name": "Mac'n Cheese",
+    "desc": "",
+    "price": "39 DH"
+   }
+  ]
+ },
+ {
+  "id": "desserts",
+  "name": "Desserts",
+  "original": "Desserts",
+  "notes": [],
+  "items": [
+   {
+    "name": "Tiramisu",
+    "desc": "Speculos, Oreo, Café",
+    "price": "39 DH"
+   },
+   {
+    "name": "Caramookee",
+    "desc": "",
+    "price": "39 DH"
+   },
+   {
+    "name": "Fondant Chocolat",
+    "desc": "",
+    "price": "45 DH"
+   },
+   {
+    "name": "Banoffee Pie",
+    "desc": "",
+    "price": "29 DH"
+   },
+   {
+    "name": "Cheese Cake",
+    "desc": "Caramel beurre salé, fruits rouges, Oreo",
+    "price": "39 DH"
+   },
+   {
+    "name": "Le pain perdu façon atelier",
+    "desc": "",
+    "price": "39 DH"
+   },
+   {
+    "name": "Mousse dulce de leche",
+    "desc": "",
+    "price": "39 DH"
+   }
+  ]
+ },
+ {
+  "id": "boissons",
+  "name": "Boissons",
+  "original": "Boissons",
+  "notes": [],
+  "items": [
+   {
+    "name": "Oréo",
+    "desc": "",
+    "price": "29 DH"
+   },
+   {
+    "name": "Vanille, Fraise, Citron",
+    "desc": "",
+    "price": "24 DH"
+   },
+   {
+    "name": "Jus citron gingembre Fruits rouges ou Exotique",
+    "desc": "",
+    "price": "21 DH"
+   },
+   {
+    "name": "Milkshake banofie",
+    "desc": "",
+    "price": "29 DH"
+   },
+   {
+    "name": "Milkshake caramel",
+    "desc": "",
+    "price": "29 DH"
+   },
+   {
+    "name": "Soda",
+    "desc": "",
+    "price": "15 DH"
+   },
+   {
+    "name": "Eau plate / Gazeuse",
+    "desc": "",
+    "price": "12 DH"
+   },
+   {
+    "name": "Café, Café Allongé",
+    "desc": "",
+    "price": "16 DH"
+   },
+   {
+    "name": "Thé",
+    "desc": "",
+    "price": "16 DH"
+   }
+  ]
+ }
+]

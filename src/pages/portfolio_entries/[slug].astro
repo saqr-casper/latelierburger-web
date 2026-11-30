@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { CATEGORIES, CREATIONS } from '../../data/creations';
+import menu from '../../data/menu.json';
+
+/** The old category archives (/portfolio_entries/<slug>/): their creations and their part of the menu. */
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props;
+const plates = CREATIONS.filter((c) => c.cat === cat.slug);
+const section = menu.find((m) => m.id === cat.menu)!;
+const index = menu.indexOf(section);
+---
+
+<Base title={cat.label} image={`/img/dishes/${plates[0]?.img ?? 'le-savoyard'}.webp`}>
+  <PageHero eyebrow="Nos créations" plate={`Rubrique · ${cat.label}`} crumbs={[{ label: 'Menu', href: '/menu/' }, { label: cat.label }]}>
+    <Fragment slot="title"><em class="chalk">{cat.label}</em></Fragment>
+  </PageHero>
+
+  <section class="section" style="padding-top:56px">
+    <div class="container">
+      <div class="plates">
+        {
+          plates.map((c) => (
+            <a class="planche" href={`/portfolio/${c.path}/`} data-reveal>
+              <span class="planche__corner" aria-hidden="true" />
+              <figure class="planche__media">
+                <img src={`/img/dishes/${c.img}-sm.webp`} alt={c.name} width="640" height="427" loading="lazy" />
+              </figure>
+              <div class="planche__meta">
+                <span>{cat.label}</span>
+                <span>Voir</span>
+              </div>
+              <h3>{c.name}</h3>
+              {c.item && <span class="planche__price">{c.item.price}</span>}
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="cat" style="margin-top:96px">
+        <header class="cat__head">
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <h2 class="h2">{section.name} à la carte</h2>
+          <small>{section.items.length} plats</small>
+        </header>
+        <div class="dishes">
+          {
+            section.items.map((d) => (
+              <article class="dish">
+                <h3>{d.name}</h3>
+                {d.desc && <p>{d.desc}</p>}
+                <div class="dish__side">
+                  <span class="dish__price">{d.price}</span>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <p style="margin-top:32px">
+          <a class="btn btn--primary" href={`/menu/#${section.id}`}>Commander depuis la carte <Icon name="arrow" /></a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

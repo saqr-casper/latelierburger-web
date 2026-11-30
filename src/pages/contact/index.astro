@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Ateliers from '../../components/Ateliers.astro';
+import { CONTACT, RESTAURANTS } from '../../data/site';
+---
+
+<Base title="Contact" description="L’Atelier Burger à Rabat Hay Riad, Témara, Casablanca Anfa, Casablanca Sidi Maarouf et Kénitra. Chaque jour de midi à 23h00.">
+  <PageHero eyebrow="Contact" plate="Plan n° 04 · Nos ateliers" crumbs={[{ label: 'Contact' }]}>
+    <Fragment slot="title">Appelez-nous, <em class="chalk">passez nous voir</em></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Cinq ateliers, ouverts chaque jour de midi à 23h00. Venez sur place, à emporter, ou demandez une livraison.
+    </p>
+  </PageHero>
+
+  <Ateliers title={false} />
+
+  <section class="section" style="padding-top:0">
+    <div class="container split">
+      <div>
+        <p class="eyebrow" data-reveal><span class="num">01</span> Envoyez-nous un message</p>
+        <form class="form panel" data-wa="Bonjour L’Atelier Burger," data-reveal>
+          <label>Votre nom<input name="Nom" required autocomplete="name" /></label>
+          <label>Votre e-mail<input name="E-mail" type="email" autocomplete="email" /></label>
+          <label class="full">Atelier
+            <select name="Atelier">
+              {RESTAURANTS.map((r) => <option>{r.city} {r.area}</option>)}
+            </select>
+          </label>
+          <label class="full">Sujet<input name="Sujet" /></label>
+          <label class="full">Votre message<textarea name="Message" required></textarea></label>
+          <div class="full btn-row">
+            <button class="btn btn--primary" type="submit"><Icon name="whatsapp" /> Envoyer sur WhatsApp</button>
+            <a class="btn btn--ghost" href={CONTACT.telHref}><Icon name="phone" /> {CONTACT.tel}</a>
+          </div>
+          <p class="form__sent" data-sent hidden>Merci ! Votre message est prêt dans WhatsApp.</p>
+        </form>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal><span class="num">02</span> Visionnez notre vidéo</p>
+        <div class="video" data-reveal>
+          <button type="button" data-yt="OuGTaMGrw5U" aria-label="Lire la vidéo de L’Atelier Burger">
+            <img src="/img/dishes/burger-a-cheval.webp" alt="" loading="lazy" />
+            <span><Icon name="play" /> Lire la vidéo</span>
+          </button>
+        </div>
+        <p class="muted" style="margin-top:16px;font-size:14px">La vidéo se charge depuis YouTube au clic.</p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { FRANCHISE } from '../../data/site';
+---
+
+<Base title="La Franchise" description="Rejoignez le réseau L’Atelier Burger : sans droit d’entrée ni royalties, une solution clef en main, formation et accompagnement.">
+  <PageHero eyebrow="Devenir franchisé" plate="Plan n° 03 · Franchise" crumbs={[{ label: 'Franchise' }]}>
+    <Fragment slot="title">{FRANCHISE.title.replace('L’Atelier Burger', '')}<em class="chalk">L’Atelier Burger</em></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">{FRANCHISE.lead}</p>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <p class="eyebrow" data-reveal><span class="num">01</span> {FRANCHISE.intro}</p>
+        <p class="big" data-reveal>{FRANCHISE.network}</p>
+        <p data-reveal>{FRANCHISE.concept}</p>
+        <p class="big" data-reveal style="color:var(--accent-2)">{FRANCHISE.motto}</p>
+      </div>
+      <ol class="points">
+        {FRANCHISE.points.map((p, i) => <li data-reveal style={`--d:${i * 0.08}s`}>{p}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <p class="eyebrow" data-reveal><span class="num">02</span> Le parcours</p>
+      <div class="steps3" data-reveal>
+        {
+          FRANCHISE.steps.map((s, i) => (
+            <div>
+              <span>Étape 0{i + 1}</span>
+              <h3 class="h3">{s.title}</h3>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="flood">
+    <div class="container split">
+      <div>
+        <p class="eyebrow"><span class="num">03</span> Candidature</p>
+        <h2 class="h2" data-split>{FRANCHISE.cta}</h2>
+      </div>
+      <form class="form" data-wa="Bonjour L’Atelier Burger, je souhaite devenir franchisé.">
+        <label>Nom<input name="Nom" required autocomplete="name" /></label>
+        <label>Téléphone<input name="Téléphone" type="tel" required autocomplete="tel" /></label>
+        <label class="full">Ville d’implantation souhaitée<input name="Ville" /></label>
+        <label class="full">Votre projet<textarea name="Projet"></textarea></label>
+        <div class="full">
+          <button class="btn btn--ink" type="submit"><Icon name="whatsapp" /> Envoyer sur WhatsApp</button>
+        </div>
+        <p class="form__sent" data-sent hidden>Merci ! Votre message est prêt dans WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .flood .form label {
+    color: var(--flood-ink);
+  }
+  .flood .form input,
+  .flood .form textarea {
+    background: rgba(255, 255, 255, 0.45);
+    border-color: rgba(27, 26, 20, 0.3);
+    color: var(--flood-ink);
+  }
+  .flood .form input:focus,
+  .flood .form textarea:focus {
+    border-color: var(--flood-ink);
+  }
+  .flood .form__sent {
+    color: var(--flood-ink);
+  }
+</style>

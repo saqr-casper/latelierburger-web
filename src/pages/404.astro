@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page introuvable">
+  <div class="lost">
+    <PageHero eyebrow="Erreur 404" plate="Pièce manquante">
+      <Fragment slot="title">Cette page n’est plus <em class="chalk">sur le plan</em></Fragment>
+      <p class="lead" data-reveal style="--d:.2s">Elle a peut-être été déplacée. La carte et nos ateliers restent à portée de clic.</p>
+      <div class="btn-row" style="margin-top:36px" data-reveal>
+        <a class="btn btn--primary" href="/menu/">Voir le menu <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="/">Retour à l’accueil</a>
+      </div>
+    </PageHero>
+  </div>
+</Base>

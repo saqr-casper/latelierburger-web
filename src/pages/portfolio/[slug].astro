@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { CREATIONS, catLabel } from '../../data/creations';
+import { CONTACT, wa } from '../../data/site';
+
+/** The old creation pages (/portfolio/project-title-N/): one dish, its photo, its line on the menu. */
+export function getStaticPaths() {
+  return CREATIONS.map((c, i) => ({ params: { slug: c.path }, props: { c, i } }));
+}
+const { c, i } = Astro.props;
+const others = CREATIONS.filter((x) => x !== c).slice(0, 4);
+---
+
+<Base title={c.name} image={`/img/dishes/${c.img}.webp`} description={c.item?.desc || `${c.name}, une création de L’Atelier Burger.`}>
+  <div class="container dish-hero dish-page">
+    <figure class="mount" data-reveal>
+      <img src={`/img/dishes/${c.img}.webp`} alt={c.name} width="1200" height="800" />
+      <figcaption><span>Pl. {String(i + 1).padStart(2, '0')} · {c.name}</span><span>L’Atelier Burger</span></figcaption>
+    </figure>
+    <div>
+      <nav class="crumbs" aria-label="Fil d’Ariane" data-reveal>
+        <a href="/">Accueil</a><span aria-hidden="true">/</span><a href={`/portfolio_entries/${c.cat}/`}>{catLabel(c.cat)}</a><span aria-hidden="true">/</span><span aria-current="page">{c.name}</span>
+      </nav>
+      <p class="eyebrow" data-reveal>{catLabel(c.cat)}</p>
+      <h1 class="h1" data-split>{c.name}</h1>
+      <dl class="spec" data-reveal>
+        <div><dt>Rubrique</dt><dd>{catLabel(c.cat)}</dd></div>
+        {c.item?.desc && <div><dt>Recette</dt><dd>{c.item.desc}</dd></div>}
+        {c.item?.price && <div><dt>Prix</dt><dd>{c.item.price}</dd></div>}
+        <div><dt>Service</dt><dd>Sur place, à emporter ou en livraison</dd></div>
+      </dl>
+      <div class="btn-row" style="margin-top:32px" data-reveal>
+        <a class="btn btn--primary" href={wa(`Bonjour L’Atelier Burger, je souhaite commander : ${c.name}.`)} target="_blank" rel="noopener">
+          <Icon name="whatsapp" /> Commander
+        </a>
+        <a class="btn btn--ghost" href={CONTACT.telHref}><Icon name="phone" /> {CONTACT.tel}</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Autres créations</p>
+      <div class="plates">
+        {
+          others.map((o) => (
+            <a class="planche" href={`/portfolio/${o.path}/`} data-reveal>
+              <span class="planche__corner" aria-hidden="true" />
+              <figure class="planche__media">
+                <img src={`/img/dishes/${o.img}-sm.webp`} alt={o.name} width="640" height="427" loading="lazy" />
+              </figure>
+              <div class="planche__meta">
+                <span>{catLabel(o.cat)}</span>
+                <span>Voir</span>
+              </div>
+              <h3>{o.name}</h3>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

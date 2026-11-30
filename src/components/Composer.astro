@@ -1,0 +1,97 @@
+---
+import Icon from './Icon.astro';
+import menu from '../data/menu.json';
+
+// "Composez votre salade" from the menu: 69 DH, a base + 5 ingredients, a sauce.
+const bar = menu.find((c) => c.id === 'composez-votre-salade')!;
+const split = (s: string) =>
+  s
+    .replace(/ebly Mix/, 'ebly, mix')
+    .replace(/roquette Quinoa/, 'roquette, quinoa')
+    .replace(/haricot vert concombre/, 'haricot vert, concombre')
+    .replace(/champignons frais maïs/, 'champignons frais, maïs')
+    .split(/,\s*/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((x) => x[0].toUpperCase() + x.slice(1));
+const base = split(bar.items.find((i) => i.name === 'La base')!.desc);
+const groups = [
+  { label: 'Fromages', items: split(bar.items.find((i) => i.name === 'Fromage')!.desc) },
+  { label: 'Protéines', items: ['Œufs', 'Thon', 'Poulet grillé', 'Gambas', 'Saumon'] },
+  { label: 'Légumes', items: bar.items.filter((i) => i.name === 'Légumes').flatMap((i) => split(i.desc)) },
+  { label: 'Petits plus', items: split(bar.items.find((i) => i.name === 'Petits Plus')!.desc) },
+];
+const sauces = split(bar.notes[2]);
+---
+
+<section class="section composer" id="salade" data-composer>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-reveal><span class="num">→</span> Salad bar</p>
+        <h2 class="h2" data-split>Composez votre <em class="chalk">salade</em></h2>
+      </div>
+      <p data-reveal>{bar.notes[0].replace(/dh/i, 'DH')}. Choisissez, nous préparons : la commande part sur WhatsApp, vers l’atelier.</p>
+    </div>
+
+    <div class="composer__grid">
+      <div class="composer__steps">
+        <fieldset class="step" data-reveal>
+          <legend><i>A</i> La base <small>une au choix</small></legend>
+          <div class="chips">
+            {
+              base.map((b, i) => (
+                <label class="chip-opt">
+                  <input type="radio" name="base" value={b} checked={i === 2} />
+                  <span>{b}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <fieldset class="step" data-reveal>
+          <legend><i>B</i> Vos ingrédients <small><b data-count>0</b> / 5</small></legend>
+          {
+            groups.map((g) => (
+              <div class="step__group">
+                <span>{g.label}</span>
+                <div class="chips">
+                  {g.items.map((x) => (
+                    <label class="chip-opt">
+                      <input type="checkbox" name="ingredient" value={x} />
+                      <span>{x}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </fieldset>
+        <fieldset class="step" data-reveal>
+          <legend><i>C</i> La sauce</legend>
+          <div class="chips">
+            {
+              sauces.map((s, i) => (
+                <label class="chip-opt">
+                  <input type="radio" name="sauce" value={s} checked={i === 0} />
+                  <span>{s}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="bon" data-reveal aria-live="polite">
+        <div class="bon__head">
+          <span>Bon · Salad bar</span>
+          <span>{bar.notes[0].match(/\d+\s*dh/i)?.[0].replace(/dh/i, 'DH')}</span>
+        </div>
+        <ul class="bon__lines" data-lines-list></ul>
+        <p class="bon__empty" data-empty>Choisissez jusqu’à 5 ingrédients.</p>
+        <a class="btn btn--primary bon__go" href="#" data-send target="_blank" rel="noopener"><Icon name="whatsapp" /> Commander sur WhatsApp</a>
+        <p class="bon__note">Pour toute demande spéciale, faites-nous en part 24 h à l’avance.</p>
+      </aside>
+    </div>
+  </div>
+</section>

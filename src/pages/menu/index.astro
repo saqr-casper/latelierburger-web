@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { CONTACT, RESTAURANTS, SITE } from '../../data/site';
+import menu from '../../data/menu.json';
+
+const total = menu.reduce((s, c) => s + c.items.length, 0);
+---
+
+<Base title="Menu" description="Le spécialiste du burger à Rabat vous propose une large carte qui ravira tous les palais. Tout y est : salades, burgers, hot dogs, tartines, pâtes, desserts…">
+  <PageHero eyebrow="La carte" plate={`Plan n° 02 · ${total} plats`} crumbs={[{ label: 'Menu' }]}>
+    <Fragment slot="title">Tout y est, du starter au <em class="chalk">dessert</em></Fragment>
+    <p class="lead" data-reveal style="--d:.2s">
+      Nous sommes ouverts {SITE.hours}. Vous pouvez commander pour une livraison ou à emporter. Pour toute demande spéciale, veuillez nous en faire part 24 h à l’avance.
+    </p>
+    <div class="btn-row" style="margin-top:32px;--d:.3s" data-reveal>
+      <a class="btn btn--primary" href={CONTACT.telHref}><Icon name="phone" /> {CONTACT.tel}</a>
+      <a class="btn btn--ghost" href={CONTACT.gsmHref}><Icon name="phone" /> {CONTACT.gsm}</a>
+    </div>
+  </PageHero>
+
+  <div class="container carte">
+    <aside class="carte__index">
+      <label class="carte__search">
+        <span class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Chercher un plat</span>
+        <Icon name="search" />
+        <input type="search" placeholder="Chercher : brie, avocat…" data-search autocomplete="off" />
+      </label>
+      <nav data-spy aria-label="Rubriques de la carte">
+        {
+          menu.map((c, i) => (
+            <a href={`#${c.id}`}>
+              <i>{String(i + 1).padStart(2, '0')}</i>
+              {c.name}
+              <small>{c.items.length}</small>
+            </a>
+          ))
+        }
+      </nav>
+      <div class="carte__info">
+        Ouvert {SITE.hours}
+        <strong>{CONTACT.tel}</strong>
+        <strong>{CONTACT.gsm}</strong>
+      </div>
+    </aside>
+
+    <div>
+      {
+        menu.map((c, i) => (
+          <section class="cat" id={c.id} data-cat>
+            <header class="cat__head">
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              <h2 class="h2">{c.name}</h2>
+              <small>{c.items.length} plats</small>
+            </header>
+            {c.notes.length > 0 && (
+              <div class="cat__notes">
+                <p>
+                  <strong>{c.notes[0].replace(/dh/i, 'DH')}</strong>
+                </p>
+                <p>Sauces : {c.notes[2]}</p>
+              </div>
+            )}
+            <div class="dishes">
+              {c.items.map((d) => (
+                <article class="dish" data-dish>
+                  <h3>{d.name}</h3>
+                  {d.desc && <p>{d.desc}</p>}
+                  <div class="dish__side">
+                    <span class="dish__price">{d.price}</span>
+                    {c.id !== 'composez-votre-salade' && (
+                      <button class="add" type="button" data-add={d.name} data-price={d.price} aria-label={`Ajouter ${d.name} au bon de commande`}>
+                        <Icon name="plus" /> <b />
+                      </button>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+            {c.id === 'composez-votre-salade' && (
+              <p style="margin-top:20px">
+                <a class="link-arrow" href="/#salade">
+                  Composer ma salade en ligne <Icon name="arrow" />
+                </a>
+              </p>
+            )}
+          </section>
+        ))
+      }
+      <p class="carte__none" data-none hidden>Aucun plat ne correspond à cette recherche.</p>
+      <p class="muted" style="margin-top:64px">Sur place ou à emporter, dégustez nos burgers et nos plats faits maison et profitez d’un plaisir gustatif et esthétique !</p>
+    </div>
+  </div>
+
+  <div class="bon-dock" data-bon>
+    <div class="bon-panel" data-bon-panel hidden role="dialog" aria-label="Bon de commande">
+      <div class="bon-panel__head">
+        <span>Bon de commande</span>
+        <button type="button" data-bon-close aria-label="Fermer"><Icon name="close" /></button>
+      </div>
+      <p class="bon-panel__empty">Ajoutez des plats avec le bouton + de la carte.</p>
+      <ul data-bon-lines></ul>
+      <div class="bon-panel__total"><span>Total indicatif</span><span data-bon-total>0 DH</span></div>
+      <form data-bon-form>
+        <label>Atelier
+          <select name="atelier" required>
+            {RESTAURANTS.map((r) => <option value={`${r.city} ${r.area}`}>{r.city} · {r.area}</option>)}
+          </select>
+        </label>
+        <label>Mode
+          <select name="mode">
+            <option>À emporter</option>
+            <option>Livraison</option>
+            <option>Sur place</option>
+          </select>
+        </label>
+        <label data-address>Adresse de livraison
+          <input name="adresse" autocomplete="street-address" />
+        </label>
+        <label>Votre nom
+          <input name="nom" required autocomplete="name" />
+        </label>
+        <label>Remarque
+          <textarea name="note"></textarea>
+        </label>
+        <button class="btn btn--primary" type="submit"><Icon name="whatsapp" /> Envoyer sur WhatsApp</button>
+        <button class="bon-panel__clear" type="button" data-bon-clear>Vider le bon</button>
+        <p class="bon-panel__note">La commande part sur WhatsApp ; l’atelier vous confirme le total et le délai.</p>
+      </form>
+    </div>
+    <button class="bon-fab" type="button" data-bon-open aria-expanded="false"><Icon name="ticket" /> <span>Mon bon</span> <b data-bon-count>0</b></button>
+  </div>
+</Base>

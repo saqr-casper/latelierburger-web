@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { RESTAURANTS, SITE } from '../data/site';
+interface Props {
+  num?: string;
+  title?: boolean;
+}
+const { num = '', title = true } = Astro.props;
+---
+
+<section class="section ateliers" id="ateliers" data-capture="cta">
+  <div class="container">
+    {
+      title && (
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-reveal>
+              {num && <span class="num">{num}</span>} Nos ateliers
+            </p>
+            <h2 class="h2" data-split>
+              Cinq adresses, <em class="chalk">un même goût</em>
+            </h2>
+          </div>
+          <p data-reveal>
+            <Icon name="clock" /> Chaque jour de midi à 23h00. Sur place, à emporter ou en livraison.
+          </p>
+        </div>
+      )
+    }
+    <ol class="atelier-list">
+      {
+        RESTAURANTS.map((r, i) => (
+          <li class="atelier" data-reveal style={`--d:${i * 0.06}s`}>
+            <span class="atelier__n">0{i + 1}</span>
+            <div class="atelier__place">
+              <h3>
+                {r.city} <span>{r.area}</span>
+              </h3>
+              <p>{r.address}</p>
+            </div>
+            <span class="atelier__hours">{SITE.hours}</span>
+            <div class="atelier__acts">
+              <a class="btn btn--ghost btn--sm" href={r.telHref}>
+                <Icon name="phone" /> {r.tel}
+              </a>
+              <a class="icon-btn" href={r.maps} target="_blank" rel="noopener" aria-label={`Itinéraire vers L’Atelier Burger ${r.city} ${r.area}`}>
+                <Icon name="pin" />
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
